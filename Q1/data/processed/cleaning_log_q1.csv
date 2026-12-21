@@ -1,0 +1,6 @@
+step,reason,rows_before,rows_after,notes
+1. Load raw CSV,Inspect original dataset dimensions before filtering,23377,23377,130 columns; years 1900-2025; 314 unique country/aggregate names
+2. Separate aggregates (iso_code is NaN),Avoid mixing regional/group aggregates with individual countries,23377,6112,Aggregates/World: 6112 rows (94 names)
+3. Extract World series,Figure 1 analyzes global primary energy consumption,6112,126,World years 1900-2025
+4. Check duplicates,Ensure at most one row per year in World series,126,126,World (year) duplicates removed: 0
+5. Select Figure 1 columns & keep all complete years,Plot every year available in the raw CSV without a hard-coded year filter,126,60,Kept 7 columns; available years: 1965-2024 (60 rows); dropped 66 rows with NaN; missing interior years: []
