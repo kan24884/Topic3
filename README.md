@@ -21,3 +21,9 @@ We can investigate whether the growth in electricity generation offsets the bene
 ## Storyline
 
 Renewable energy growth  -> Changes in fossil fuel consumption ->  Energy transition in different countries  ->   Actual impact on carbon emissions
+
+
+## Lisence
+
+owid-energy-data : CC BY 4.0
+owid-co2-data : CC BY 4.0
