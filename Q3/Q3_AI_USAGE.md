@@ -8,7 +8,7 @@
 
 - Read the table header for the data.
 - Categorize the information we have.
-- Teach me how to use GItHub.
+- Teach me how to use GItHub and how to resolve conflicts during merge.
 - Teach me how to draw figures I want.
 - Write the document.
 
