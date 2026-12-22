@@ -11,8 +11,8 @@ METRICS = CORE + ["renewables_electricity", "nuclear_electricity",
 def load_data(path=None):
     """Use the existing CSV, in the repository root or data/."""
     if path is None:
-        candidates = [ROOT / "owid-energy-data.csv",
-                      ROOT / "data" / "owid-energy-data.csv"]
+        candidates = [ROOT.parent / "owid-energy-data.csv",
+              ROOT.parent / "data" / "owid-energy-data.csv"]
         path = next((p for p in candidates if p.is_file()), None)
         if path is None:
             raise FileNotFoundError("Cannot find owid-energy-data.csv")
