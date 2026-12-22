@@ -9,13 +9,9 @@ METRICS = CORE + ["renewables_electricity", "nuclear_electricity",
                   "electricity_generation", "net_elec_imports"]
 
 def load_data(path=None):
-    """Use the existing CSV, in the repository root or data/."""
+    """Load the Q2 energy snapshot unless a custom CSV is supplied."""
     if path is None:
-        candidates = [ROOT / "owid-energy-data.csv",
-                      ROOT / "data" / "owid-energy-data.csv"]
-        path = next((p for p in candidates if p.is_file()), None)
-        if path is None:
-            raise FileNotFoundError("Cannot find owid-energy-data.csv")
+        path = ROOT / "data" / "raw" / "owid-energy-data.csv"
     df = pd.read_csv(path)
     missing = set(["country", "year", "iso_code"] + METRICS) - set(df.columns)
     if missing:
