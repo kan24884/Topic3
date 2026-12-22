@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 from q2_clean_data import ROOT, START, END
 from q2_analysis import CASES
 
+OUTPUT_DIR = ROOT / "outputs" / "run"
 BLUE, ORANGE, GREEN, PURPLE, GREY = (
     "#548DC5", "#D68B49", "#329D78", "#9278BB", "#9CA3AF"
 )
@@ -18,7 +19,7 @@ def finish(fig, filename, output_dir, note="", rect=(0, 0.05, 1, 0.95)):
     fig.savefig(folder / filename, dpi=300, bbox_inches="tight")
     return fig
 
-def plot_global_transition(comparison, successful, output_dir=ROOT):
+def plot_global_transition(comparison, successful, output_dir=OUTPUT_DIR):
     fig, ax = plt.subplots(figsize=(12, 8))
     x, y = "electricity_demand_change", "fossil_electricity_change"
     other = comparison[~comparison.index.isin(successful.index)]
@@ -52,7 +53,7 @@ def plot_global_transition(comparison, successful, output_dir=ROOT):
     return finish(fig, "q2_global_transition.png", output_dir,
                   " | Symmetric logarithmic axes", (0, 0.04, 1, 1))
 
-def plot_country_comparison(comparison, output_dir=ROOT):
+def plot_country_comparison(comparison, output_dir=OUTPUT_DIR):
     case = comparison.loc[CASES]
     fig, ax = plt.subplots(figsize=(10, 6))
     x, width = list(range(len(CASES))), 0.32
@@ -76,7 +77,7 @@ def plot_country_comparison(comparison, output_dir=ROOT):
     ax.margins(y=0.18)
     return finish(fig, "q2_country_comparison.png", output_dir, rect=(0, 0.04, 1, 1))
 
-def plot_electricity_trends(clean, output_dir=ROOT):
+def plot_electricity_trends(clean, output_dir=OUTPUT_DIR):
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True)
     series = [
         ("electricity_demand", "Electricity demand", BLUE, "--"),
@@ -103,7 +104,7 @@ def plot_electricity_trends(clean, output_dir=ROOT):
     return finish(fig, "q2_electricity_trends.png", output_dir,
                   " | Different y-axis scales for each country", (0, 0.10, 1, 0.90))
 
-def plot_energy_contribution(contribution, output_dir=ROOT):
+def plot_energy_contribution(contribution, output_dir=OUTPUT_DIR):
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     components = ["renewables_electricity_change", "nuclear_electricity_change",
                   "fossil_electricity_change", "net_elec_imports_change"]
